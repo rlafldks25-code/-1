@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="과학을 배우고 가르치는 이야기를 담은 개인 홈페이지">
+  <title>나의 과학 이야기</title>
+  <style>
+    :root {
+      --navy: #142b4a;
+      --blue: #2864a8;
+      --sky: #eaf4ff;
+      --mint: #dff5ee;
+      --ink: #203047;
+      --muted: #66758a;
+      --paper: #fbfdff;
+      --line: #e3ebf3;
+      --white: #fff;
+      --shadow: 0 14px 40px rgba(25, 55, 90, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--navy); font-weight: 900; letter-spacing: -.04em; font-size: 1.12rem; }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--blue); }
+    .hero {
+      overflow: hidden; position: relative; padding: 92px 0 84px;
+      background: radial-gradient(circle at 85% 20%, rgba(117,190,221,.34), transparent 26%),
+                  linear-gradient(135deg, #edf6ff 0%, #f4fbff 52%, #e8f7f1 100%);
+    }
+    .hero:after {
+      content: "✳"; position: absolute; right: 9%; top: 30px; font-size: 230px;
+      line-height: 1; color: rgba(40,100,168,.08); transform: rotate(14deg);
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 720px; }
+    .eyebrow { color: var(--blue); font-weight: 800; letter-spacing: .12em; font-size: .78rem; }
+    h1 { margin: 12px 0 18px; color: var(--navy); font-size: clamp(2.6rem, 7vw, 4.8rem); line-height: 1.12; letter-spacing: -.065em; }
+    .hero p { max-width: 590px; color: #50647b; font-size: 1.12rem; margin: 0 0 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px; border: 0; border-radius: 999px;
+      padding: 12px 20px; background: var(--navy); color: white; font-weight: 750; cursor: pointer;
+      box-shadow: 0 8px 18px rgba(20,43,74,.16); transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); background: var(--blue); }
+    section { padding: 76px 0; scroll-margin-top: 78px; }
+    section:nth-of-type(even) { background: #f5f9fd; }
+    .section-head { margin-bottom: 30px; }
+    .section-head .eyebrow { margin-bottom: 5px; }
+    h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.05em; color: var(--navy); }
+    .section-desc { color: var(--muted); margin: 9px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 22px;
+      padding: 26px; box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 9px; color: var(--navy); font-size: 1.17rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .icon {
+      width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px;
+      background: var(--sky); font-size: 1.35rem; margin-bottom: 17px;
+    }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+    .tag { background: var(--sky); color: #285c91; padding: 6px 11px; border-radius: 99px; font-size: .82rem; font-weight: 700; }
+    .timeline { display: grid; gap: 15px; }
+    .timeline-item { display: grid; grid-template-columns: 125px 1fr; gap: 20px; padding: 20px 22px; background: white; border: 1px solid var(--line); border-radius: 18px; }
+    .timeline-item strong { color: var(--blue); }
+    .timeline-item p { margin: 3px 0 0; color: var(--muted); }
+    .quote {
+      padding: 28px; background: linear-gradient(135deg, #eaf4ff, #e9f8f2);
+      border-radius: 22px; color: var(--navy); font-size: 1.15rem; font-weight: 750;
+    }
+    .quiz { background: white; border: 1px solid var(--line); border-radius: 22px; padding: 25px; margin-bottom: 16px; }
+    .quiz h3 { margin: 0 0 15px; color: var(--navy); }
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .choice {
+      text-align: left; border: 1px solid var(--line); background: #fbfdff; color: var(--ink);
+      padding: 12px 14px; border-radius: 13px; cursor: pointer; font: inherit; transition: .18s;
+    }
+    .choice:hover { border-color: #8bb7e4; background: var(--sky); }
+    .choice:focus-visible, .btn:focus-visible, a:focus-visible { outline: 3px solid #83b7ed; outline-offset: 3px; }
+    .choice.correct { border-color: #36a77c; background: #e9f8f1; }
+    .choice.wrong { border-color: #df8585; background: #fff0f0; }
+    .feedback { min-height: 1.5em; margin: 12px 0 0; color: var(--muted); font-size: .92rem; }
+    .quiz-result { margin-top: 18px; font-weight: 800; color: var(--blue); }
+    footer { padding: 30px 0; text-align: center; color: #8190a2; font-size: .88rem; background: #fff; border-top: 1px solid var(--line); }
+    @media (max-width: 720px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 9px; }
+      .nav-links { gap: 12px; font-size: .82rem; }
+      .hero { padding: 70px 0 65px; }
+      .hero:after { right: -8%; top: 90px; font-size: 170px; }
+      section { padding: 58px 0; }
+      .grid, .choices { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">✦ 나의 과학 이야기</a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#about">자기소개</a><a href="#interests">관심 분야</a><a href="#campus">대학 생활</a>
+        <a href="#hobby">취미</a><a href="#future">진로와 목표</a><a href="#quiz">과학 퀴즈</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div class="eyebrow">MY SCIENCE JOURNEY</div>
+        <h1>나의 과학 이야기</h1>
+        <p>호기심에서 시작해 질문으로 배우고, 배움을 나눔으로 연결합니다.<br>
+          과학을 배우고 가르치는 예비 과학교사의 성장 기록입니다.</p>
+        <a class="btn" href="#about">이야기 시작하기 <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">01 / ABOUT ME</div><h2>안녕하세요, 반가워요!</h2>
+          <p class="section-desc">과학을 통해 세상을 새롭게 바라보는 과학교육과 학생입니다.</p></div>
+        <div class="grid">
+          <article class="card">
+            <div class="icon">🧑‍🔬</div><h3>호기심 많은 탐구자</h3>
+            <p>일상 속 작은 현상에도 “왜 그럴까?”라는 질문을 던집니다. 관찰하고 실험하며 답을 찾아가는 과정을 좋아합니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon">📚</div><h3>배움을 나누는 사람</h3>
+            <p>어려운 과학 개념을 쉽고 재미있게 설명하는 방법에 관심이 많습니다. 학생들이 스스로 질문하고 발견하는 수업을 꿈꿉니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">02 / MY INTERESTS</div><h2>나의 관심 분야</h2>
+          <p class="section-desc">배우고 싶은 분야와 더 깊이 탐구하고 싶은 주제들입니다.</p></div>
+        <div class="grid">
+          <article class="card"><div class="icon">🌱</div><h3>생명과학과 생태</h3><p>생명체의 구조와 기능, 생태계의 상호작용을 살펴보며 생명의 다양성과 환경의 소중함을 알아갑니다.</p><div class="tag-list"><span class="tag">생태계</span><span class="tag">생물 다양성</span><span class="tag">환경 교육</span></div></article>
+          <article class="card"><div class="icon">🔭</div><h3>과학 탐구와 실험</h3><p>직접 관찰하고 실험을 설계하며 자료를 해석하는 탐구 중심 학습에 관심이 있습니다.</p><div class="tag-list"><span class="tag">탐구 설계</span><span class="tag">실험</span><span class="tag">과학적 사고</span></div></article>
+          <article class="card"><div class="icon">💡</div><h3>과학교육과 에듀테크</h3><p>디지털 도구와 시뮬레이션을 활용해 학생들의 이해와 참여를 돕는 수업 방법을 고민합니다.</p><div class="tag-list"><span class="tag">디지털 수업</span><span class="tag">시뮬레이션</span></div></article>
+          <article class="card"><div class="icon">🌍</div><h3>기후와 지속가능성</h3><p>기후 변화와 에너지 문제를 과학적으로 이해하고, 지속가능한 미래를 위한 실천을 찾아봅니다.</p><div class="tag-list"><span class="tag">기후 변화</span><span class="tag">지속가능성</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="campus">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">03 / CAMPUS LIFE</div><h2>대학 생활 및 활동</h2>
+          <p class="section-desc">강의실 안팎에서 배우고 경험하며 교사로서의 역량을 키워갑니다.</p></div>
+        <div class="timeline">
+          <div class="timeline-item"><strong>전공 수업</strong><div><b>과학 개념과 교육 이론 익히기</b><p>전공 지식을 탄탄히 다지고, 과학 개념을 학생의 눈높이에서 설명하는 방법을 배웁니다.</p></div></div>
+          <div class="timeline-item"><strong>실험·실습</strong><div><b>직접 해보며 배우기</b><p>실험 과정과 결과를 기록하고, 안전하고 효과적인 탐구 활동을 설계하는 경험을 쌓습니다.</p></div></div>
+          <div class="timeline-item"><strong>팀 프로젝트</strong><div><b>함께 아이디어 나누기</b><p>동료들과 수업 자료와 발표를 준비하며 협업과 의사소통의 중요성을 익힙니다.</p></div></div>
+          <div class="timeline-item"><strong>교육 봉사</strong><div><b>배움을 나누는 경험</b><p>다양한 학습자를 만나며 눈높이에 맞춘 설명과 따뜻한 소통의 가치를 배웁니다.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hobby">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">04 / MY HOBBIES</div><h2>나의 취미</h2>
+          <p class="section-desc">좋아하는 활동으로 에너지를 채우고 새로운 영감을 얻습니다.</p></div>
+        <div class="grid">
+          <article class="card"><div class="icon">📖</div><h3>책 읽기</h3><p>과학 교양서와 에세이를 읽으며 익숙한 세상을 다른 관점으로 바라봅니다.</p></article>
+          <article class="card"><div class="icon">🎧</div><h3>음악 감상</h3><p>좋아하는 음악을 들으며 쉬어 가고, 공부와 일상에 새로운 활력을 얻습니다.</p></article>
+          <article class="card"><div class="icon">🚶</div><h3>산책과 관찰</h3><p>천천히 걸으며 계절의 변화와 주변의 자연을 관찰하는 시간을 즐깁니다.</p></article>
+          <article class="card"><div class="icon">📷</div><h3>사진 기록</h3><p>일상에서 발견한 흥미로운 장면을 사진으로 남기며 작은 발견을 기록합니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="future">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">05 / MY FUTURE</div><h2>미래의 진로와 목표</h2>
+          <p class="section-desc">과학을 잘 아는 사람을 넘어, 과학을 좋아하게 만드는 교사가 되고 싶습니다.</p></div>
+        <div class="quote">“정답을 알려주는 교사보다, 좋은 질문을 함께 찾아가는 교사가 되겠습니다.”</div>
+        <div class="grid" style="margin-top:20px">
+          <article class="card"><h3>가까운 목표</h3><p>전공 기초를 충실히 다지고 다양한 수업 모형과 실험 지도 방법을 익히겠습니다. 교육 현장을 경험하며 학생의 관점에서 생각하는 연습을 하겠습니다.</p></article>
+          <article class="card"><h3>장기적인 목표</h3><p>학생들이 과학을 어렵고 멀게 느끼지 않도록 돕는 과학교사가 되겠습니다. 질문과 탐구가 살아 있는 수업을 만들고 평생 배우는 교육자로 성장하겠습니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">06 / SCIENCE QUIZ</div><h2>과학 상식 퀴즈</h2>
+          <p class="section-desc">세 가지 질문에 도전해 보세요. 선택하면 바로 정답과 해설을 확인할 수 있어요!</p></div>
+        <div class="quiz" data-answer="2">
+          <h3>Q1. 식물이 광합성을 할 때 주로 흡수하는 기체는 무엇일까요?</h3>
+          <div class="choices"><button class="choice" data-value="1">산소</button><button class="choice" data-value="2">이산화 탄소</button><button class="choice" data-value="3">질소</button><button class="choice" data-value="4">수소</button></div>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="quiz" data-answer="3">
+          <h3>Q2. 지구 대기에서 가장 많은 비율을 차지하는 기체는 무엇일까요?</h3>
+          <div class="choices"><button class="choice" data-value="1">산소</button><button class="choice" data-value="2">이산화 탄소</button><button class="choice" data-value="3">질소</button><button class="choice" data-value="4">아르곤</button></div>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="quiz" data-answer="1">
+          <h3>Q3. 물이 액체에서 기체로 변하는 현상을 무엇이라고 할까요?</h3>
+          <div class="choices"><button class="choice" data-value="1">기화</button><button class="choice" data-value="2">응결</button><button class="choice" data-value="3">융해</button><button class="choice" data-value="4">응고</button></div>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <p class="quiz-result" id="quizResult" aria-live="polite">아직 푼 문제가 없어요. 하나씩 도전해 보세요!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© <span id="year"></span> 나의 과학 이야기 · 호기심으로 배우고 나눕니다.</div></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const explanations = {
+      "Q1": "정답! 식물은 광합성 과정에서 이산화 탄소와 물을 이용해 포도당을 만들고 산소를 방출합니다.",
+      "Q2": "정답! 지구 대기의 약 78%는 질소이며, 산소는 약 21%를 차지합니다.",
+      "Q3": "정답! 기화는 액체가 기체로 변하는 현상으로, 증발과 끓음이 여기에 포함됩니다."
+    };
+    const wrongExplanations = {
+      "Q1": "아쉬워요. 식물은 광합성에 이산화 탄소를 사용하고 산소를 방출합니다.",
+      "Q2": "다시 생각해 볼까요? 대기의 가장 큰 부분은 약 78%를 차지하는 질소입니다.",
+      "Q3": "다시 도전해 보세요. 액체가 기체로 변하는 상태 변화는 기화라고 합니다."
+    };
+
+    let answered = 0;
+    let correct = 0;
+    document.querySelectorAll(".quiz").forEach((quiz, index) => {
+      const questionKey = `Q${index + 1}`;
+      quiz.querySelectorAll(".choice").forEach(button => {
+        button.addEventListener("click", () => {
+          if (quiz.dataset.done === "true") return;
+          quiz.dataset.done = "true";
+          answered++;
+          const isCorrect = button.dataset.value === quiz.dataset.answer;
+          if (isCorrect) correct++;
+          quiz.querySelectorAll(".choice").forEach(choice => {
+            choice.disabled = true;
+            if (choice.dataset.value === quiz.dataset.answer) choice.classList.add("correct");
+          });
+          if (!isCorrect) button.classList.add("wrong");
+          quiz.querySelector(".feedback").textContent = isCorrect
+            ? explanations[questionKey]
+            : wrongExplanations[questionKey];
+          document.getElementById("quizResult").textContent =
+            `현재 ${answered}/3문제를 풀었어요 · 정답 ${correct}개`;
+          if (answered === 3) {
+            document.getElementById("quizResult").textContent =
+              `퀴즈 완료! 3문제 중 ${correct}문제를 맞혔어요. 과학 호기심을 계속 이어가요!`;
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
